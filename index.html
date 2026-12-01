@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para mi persona favorita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   🎨 COLORES — cambia aquí la paleta completa
+   ============================================================ */
+:root{
+  --deep:#241047;      /* morado profundo (fondo arriba) */
+  --violet:#5b2fa8;    /* violeta */
+  --soft:#8e63d8;      /* violeta suave */
+  --lilac:#b79af0;     /* lila */
+  --lav:#e8defc;       /* lavanda claro */
+  --cream:#fbf1dc;     /* crema del papel */
+  --gold:#d9b46a;      /* dorado del sello */
+  --ink:#4a2f6b;       /* color del texto de la carta */
+  --glass:rgba(255,255,255,.12);
+  --font-title:'Great Vibes','Snell Roundhand','Brush Script MT',cursive;
+  --font-ui:'Quicksand',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:var(--font-ui);color:#fff;
+  background:radial-gradient(120% 70% at 50% 0%,var(--violet) 0%,var(--deep) 60%,#170a31 100%) fixed;
+  display:flex;justify-content:center;overflow-x:hidden;
+}
+/* Contenedor tipo pantalla de celular (en PC se ve centrado) */
+.app{position:relative;width:100%;max-width:430px;min-height:100vh;padding:28px 20px 60px;
+  padding-top:max(28px,env(safe-area-inset-top));z-index:2;text-align:center}
+
+/* ---------- Partículas de fondo ---------- */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#fx span{position:absolute;bottom:-30px;opacity:0;animation:rise linear infinite}
+@keyframes rise{
+  10%{opacity:.8}
+  100%{transform:translate(var(--dx),-110vh) rotate(var(--r));opacity:0}
+}
+
+/* ---------- Encabezado ---------- */
+.song{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;font:500 12px var(--font-ui);
+  color:#fff;background:var(--glass);border:1px solid rgba(255,255,255,.2);border-radius:20px;
+  padding:7px 12px;backdrop-filter:blur(8px);cursor:pointer;transition:.3s}
+.song.on{background:var(--gold);color:var(--deep)}
+h1{font:400 clamp(44px,13vw,58px)/1 var(--font-title);margin-top:48px;color:var(--cream);
+  text-shadow:0 0 22px rgba(217,180,106,.45)}
+.sub{margin-top:10px;font-size:14px;color:var(--lav);opacity:.9}
+
+/* ---------- Sobre ---------- */
+.stage{transition:max-height 1s ease,opacity .8s,margin .8s;max-height:420px;overflow:visible}
+.stage.done{max-height:0;opacity:0;margin:0;pointer-events:none;overflow:hidden}
+.env{position:relative;width:270px;height:180px;margin:110px auto 20px;cursor:pointer;
+  animation:float 4s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,.4))}
+@keyframes float{50%{transform:translateY(-10px)}}
+.env::before{content:"";position:absolute;inset:-30px;border-radius:50%;
+  background:radial-gradient(circle,rgba(183,154,240,.35),transparent 65%);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.4;transform:scale(1.1)}}
+.env .back{position:absolute;inset:0;background:#8a68cf;border-radius:10px}
+.env .paper{position:absolute;left:14px;right:14px;top:10px;height:165px;background:var(--cream);
+  border-radius:6px;z-index:2;transition:transform 1s cubic-bezier(.3,.8,.3,1) .45s;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:16px;
+  font:600 22px var(--font-hand);color:var(--ink)}
+.env .front{position:absolute;inset:0;z-index:3;border-radius:10px;
+  background:linear-gradient(160deg,#c9b2f5,#a384e6);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:top;
+  background:linear-gradient(180deg,#d6c3fa,#b394ee);clip-path:polygon(0 0,100% 0,50% 100%);
+  transition:transform .8s ease,z-index 0s .4s}
+.env.open{animation:none}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .paper{transform:translateY(-120px)}
+.env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:5;width:54px;height:54px;
+  border-radius:50%;border:0;font-size:24px;cursor:pointer;color:#fff7e0;
+  background:radial-gradient(circle at 35% 30%,#f2d996,var(--gold) 55%,#a8823a);
+  box-shadow:0 4px 12px rgba(0,0,0,.35);transition:.5s;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(217,180,106,.18),0 4px 12px rgba(0,0,0,.35)}}
+.hint{font-size:14px;color:var(--lav);margin-top:6px;animation:blink 2.5s infinite}
+@keyframes blink{50%{opacity:.4}}
+
+/* ---------- Secciones que aparecen al avanzar ---------- */
+.hide{display:none}
+.show{display:block;animation:appear .9s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(24px) scale(.97)}}
+
+/* ---------- Carta ---------- */
+.letter{margin-top:34px;background:linear-gradient(170deg,var(--cream),var(--lav) 160%);
+  color:var(--ink);border-radius:14px;padding:28px 24px;text-align:left;
+  box-shadow:0 14px 40px rgba(0,0,0,.35);font:600 23px/1.45 var(--font-hand)}
+.letter p{margin-bottom:14px;opacity:0;filter:blur(6px);transform:translateY(8px);
+  transition:opacity 1.2s,filter 1.2s,transform 1.2s}
+.letter p.in{opacity:1;filter:none;transform:none}
+.letter .sign{text-align:right;margin:0}
+.btn{font:600 15px var(--font-ui);color:#fff;background:linear-gradient(135deg,var(--soft),var(--violet));
+  border:1px solid rgba(255,255,255,.3);border-radius:24px;padding:12px 26px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .2s,box-shadow .2s}
+.btn:active{transform:scale(.95)}
+#more{margin-top:22px}
+
+/* ---------- Nuestros momentos ---------- */
+.moments{margin-top:28px;background:var(--glass);border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;padding:18px;backdrop-filter:blur(10px);text-align:left}
+.moments h2{font:600 17px var(--font-ui);margin-bottom:14px;color:var(--cream)}
+.row{display:flex;gap:14px;align-items:flex-start}
+.polaroid{flex:0 0 112px;background:#fff;padding:7px 7px 24px;border-radius:3px;transform:rotate(-4deg);
+  box-shadow:0 8px 20px rgba(0,0,0,.4);position:relative;cursor:pointer;transition:transform .4s}
+.polaroid:hover{transform:rotate(0) scale(1.04)}
+.polaroid::before{content:"";position:absolute;top:-9px;left:50%;width:46px;height:16px;margin-left:-23px;
+  background:rgba(255,255,255,.45);transform:rotate(3deg)}
+.photo{width:98px;height:98px;background:linear-gradient(135deg,var(--lilac),var(--violet)) center/cover;
+  display:flex;align-items:center;justify-content:center;font-size:28px}
+.polaroid small{position:absolute;bottom:4px;left:0;right:0;text-align:center;
+  font:600 15px var(--font-hand);color:#555}
+.chips{flex:1;display:flex;flex-direction:column;gap:9px}
+.chip{font:500 13px var(--font-ui);color:#fff;text-align:left;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:9px 12px;cursor:pointer;transition:.3s}
+.chip.active{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.secret{max-height:0;overflow:hidden;opacity:0;font:600 21px/1.4 var(--font-hand);color:var(--cream);
+  transition:max-height .8s ease,opacity .8s,margin .5s}
+.secret.open{max-height:300px;opacity:1;margin-top:16px}
+#secretBtn{margin-top:22px}
+
+/* ---------- Respuesta ---------- */
+.reply{margin-top:34px}
+.reply h2{font:400 36px var(--font-title);color:var(--cream)}
+.reply p.s{font-size:14px;color:var(--lav);margin:6px 0 16px}
+textarea{width:100%;min-height:110px;border-radius:16px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.1);color:#fff;font:500 16px var(--font-ui);padding:14px;resize:vertical;outline:none}
+textarea::placeholder{color:rgba(255,255,255,.55)}
+textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,106,.25)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.opt{font:500 13px var(--font-ui);color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
+ 1 border-radius:18px;padding:9px 14px;cursor:pointer;transition:.3s}
+.opt.on{background:var(--lav);color:var(--deep);transform:scale(1.05)}
+
+/* ---------- Confirmación ---------- */
+.thanks{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(23,10,49,.92);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .6s;padding:30px;text-align:center}
+.thanks.on{opacity:1;pointer-events:auto}
+.thanks .big{font-size:64px;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+.thanks h3{font:400 44px var(--font-title);color:var(--cream);margin:10px 0}
+.thanks p{color:var(--lav);margin-bottom:22px;max-width:300px;line-height:1.5}
+.burst{position:fixed;font-size:22px;pointer-events:none;z-index:30;animation:fly 1.6s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);background:var(--cream);color:var(--ink);
+  padding:10px 18px;border-radius:20px;font-size:13px;opacity:0;transition:.4s;z-index:40;max-width:90%}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<div id="fx"></div>
+
+<main class="app">
+  <button class="song" id="song">🎵 Nuestra canción</button>
+
+  <h1 id="title"></h1>
+  <p class="sub" id="subtitle"></p>
+
+  <!-- 1) SOBRE: toca el sello para abrir -->
+  <section class="stage" id="stage">
+    <div class="env" id="env">
+      <div class="back"></div>
+      <div class="paper" id="paperHint"></div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <button class="seal" id="seal" aria-label="Abrir la carta">💜</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <!-- 2) CARTA con revelación progresiva -->
+  <section class="hide" id="letterSec">
+    <div class="letter" id="letter"></div>
+    <button class="btn" id="more"></button>
+  </section>
+
+  <!-- 3) NUESTROS MOMENTOS y secretos -->
+  <section class="hide" id="momentsSec">
+    <div class="moments">
+      <h2 id="momTitle"></h2>
+      <div class="row">
+        <div class="polaroid" id="polaroid" title="Toca para probar otra foto">
+          <div class="photo" id="photo">📷</div>
+          <small id="caption"></small>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="secret" id="secret"></div>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <button class="btn" id="secretBtn"></button>
+  </section>
+
+  <!-- 4) RESPUESTA -->
+  <section class="hide reply" id="replySec">
+    <h2 id="replyTitle"></h2>
+    <p class="s" id="replySub"></p>
+    <textarea id="msg" maxlength="600"></textarea>
+    <div class="opts" id="opts"></div>
+    <button class="btn" id="send"></button>
+  </section>
+</main>
+
+<!-- Confirmación animada -->
+<div class="thanks" id="thanks">
+  <div class="big">💜</div>
+  <h3 id="thanksTitle"></h3>
+  <p id="thanksText"></p>
+  <button class="btn" id="close">Cerrar</button>
+</div>
+<div class="toast" id="toast"></div>
+<audio id="audio" loop></audio>
+
+<script>
+/* ============================================================
+   ✏️ TEXTOS Y CONFIGURACIÓN — todo lo editable está aquí
+   ============================================================ */
+const CONFIG = {
+  titulo:    "Para mi persona favorita ✨",
+  subtitulo: "Un pequeño secreto entre nosotros…",
+  pistaSobre:"Toca el sello para abrir",
+  papelSobre:"Para ti 💜",
+
+  // Cada elemento es un párrafo. Se revelan de uno en uno.
+  // 👉 Reemplaza estos textos por lo que realmente sientes.
+  carta: [
+  "Hola, Andre.",
+  "Desde ese beso, nada volvió a ser igual… y no quiero que lo sea.",
+  "Sabes que eres mi mejor amiga, y eso no cambia. Pero ahora eres mucho más. Si antes ya te amaba demasiado, no tienes idea de cómo ese sentimiento fue creciendo.",
+  "Contigo me siento seguro y en confianza, como con nadie más. Y la verdad es que estar contigo es lo más divertido que hay: te ríes de todo, eres un meme andante y ni cuenta te das. JAJA",
+  "Siempre te digo que tienes linda voz y unos ojos enormes y hermosos. No lo digo por quedar bien: lo pienso cada vez que te veo.",
+  "Esperé dos años para volver a verte, y puedo volver a esperar si hace falta, simplemente porque eres tú.",
+  "No te escribo para presionarte. Solo quiero que sepas lo que siento, sin prisa y sin expectativas.",
+  "Eres demasiado valiosa, nena. Mucha gente te aprecia, y yo soy una de ellas. Date el tiempo de sanar a tu ritmo.",
+  "Tómate todo el tiempo que necesites. Pase lo que pase, aquí estoy, igual que siempre. porcierto me encantan tus datos curiosos hace no mucho me dijiste Las cinco estrellas azules simbolizan a los cinco miembros de la antigua federación centroamericana: Honduras, El Salvador, Nicaragua, Costa Rica y Guatemala. Representan el ideal de la unión de Centroamérica. Y LA DE LA DE APAPACHAR SAKDASLDJK Te amo "
+],
+  firma: "— Tu mejor amigo? Jp 💜",
+  textoContinuar: "Continuar leyendo 💜",
+
+  // Sección "Nuestros momentos"
+  tituloMomentos: "Te Amo ✨",
+  foto: "foto.jpg",                 // 👉 ruta de tu foto, ej: "foto.jpg" (misma carpeta que este archivo)
+  pieDeFoto: "Esa noche…",
+  // Cada botón muestra un mensaje oculto al tocarlo
+  secretos: [
+    { boton: "¿Me dejas contarte algo?",
+      texto: "Después de esa noche, me descubro sonriendo cada vez que veo tu nombre en el celular." },
+    { boton: "Lo que más me gusta de ti",
+      texto: "Cómo te ríes y Haces Bromas frecuentemente, hablas y hablas y me encanta escucharte Andre." }
+  ],
+  // Botón que revela más secretos, uno por toque
+  botonSecreto: "Un secreto más… ✨",
+  masSecretos: [
+    "Si pudiera repetir un momento, sería ese: tú, yo y nada más importando.",
+    "No tengo prisa. Solo no quería quedarme con esto guardado."
+  ],
+
+  // Cierre / respuesta
+  tituloRespuesta: "Tu turno",
+  subRespuesta: "Sin presión. Escribe lo que quieras,corazon",
+  placeholder: "Lo que sientes, lo que piensas, lo que quieras decir aqui te escuchare....",
+  opciones: ["Abrazo🫂", "te gustaria intentarlo?🫀", "🫶BECHITOO :3", "❤️LOVE YOU"],
+  textoEnviar: "Enviar mi respuesta",
+  graciasTitulo: "Gracias por leerme",
+  graciasTexto: "Sea cual sea tu respuesta, lo voy a cuidar. 💜",
+
+  // 👉 (Opcional) tu número con código de país, sin + ni espacios (ej: "50255551234").
+  // Si lo pones, al enviar se abre WhatsApp con su respuesta lista para mandarte.
+  whatsapp: "+50251488939",
+
+  // 👉 (Opcional) archivo de música en la misma carpeta, ej: "cancion.mp3"
+  cancion: "cancion.mp3"
+};
+
+/* ============================================================
+   ⚙️ LÓGICA (no necesitas tocar de aquí hacia abajo)
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const toast = t => { const el=$('toast'); el.textContent=t; el.classList.add('on'); setTimeout(()=>el.classList.remove('on'),2600); };
+const reveal = id => { const el=$(id); el.classList.remove('hide'); el.classList.add('show'); setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),150); };
+
+// Textos iniciales
+$('title').textContent = CONFIG.titulo;
+$('subtitle').textContent = CONFIG.subtitulo;
+$('hint').textContent = CONFIG.pistaSobre;
+$('paperHint').textContent = CONFIG.papelSobre;
+$('more').textContent = CONFIG.textoContinuar;
+$('momTitle').textContent = CONFIG.tituloMomentos;
+$('caption').textContent = CONFIG.pieDeFoto;
+$('secretBtn').textContent = CONFIG.botonSecreto;
+$('replyTitle').textContent = CONFIG.tituloRespuesta;
+$('replySub').textContent = CONFIG.subRespuesta;
+$('msg').placeholder = CONFIG.placeholder;
+$('send').textContent = CONFIG.textoEnviar;
+$('thanksTitle').textContent = CONFIG.graciasTitulo;
+$('thanksText').textContent = CONFIG.graciasTexto;
+if (CONFIG.foto) { $('photo').style.backgroundImage = `url("${CONFIG.foto}")`; $('photo').textContent = ''; }
+
+// Partículas: corazones y estrellas flotando
+const fx = $('fx'), icons = ['✦','💜','✧','🤍','✨','♡'];
+for (let i=0;i<20;i++){
+  const s=document.createElement('span');
+  s.textContent=icons[i%icons.length];
+  s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(8+Math.random()*14)+'px';
+  s.style.color=i%2?'#e8defc':'#d9b46a';
+  s.style.animationDuration=(12+Math.random()*14)+'s';
+  s.style.animationDelay=(-Math.random()*20)+'s';
+  s.style.setProperty('--dx',(Math.random()*80-40)+'px');
+  s.style.setProperty('--r',(Math.random()*120-60)+'deg');
+  fx.appendChild(s);
+}
+
+// 1) Abrir el sobre
+let opened=false;
+$('env').addEventListener('click',()=>{
+  if(opened) return; opened=true;
+  $('env').classList.add('open');
+  setTimeout(()=>$('stage').classList.add('done'),1900);
+  setTimeout(()=>{ reveal('letterSec'); nextPara(); },2300);
+});
+
+// 2) Carta: un párrafo por toque
+const letter=$('letter'); let idx=0;
+CONFIG.carta.forEach(t=>{ const p=document.createElement('p'); p.textContent=t; letter.appendChild(p); });
+const sign=document.createElement('p'); sign.className='sign'; sign.textContent=CONFIG.firma; letter.appendChild(sign);
+function nextPara(){
+  const ps=letter.children;
+  if(idx<ps.length){
+    ps[idx].classList.add('in'); idx++;
+    if(idx>=ps.length){ $('more').classList.add('hide'); setTimeout(()=>reveal('momentsSec'),1400); }
+  }
+}
+$('more').addEventListener('click',nextPara);
+
+// 3) Momentos y secretos
+const secret=$('secret'); let current=null;
+CONFIG.secretos.forEach((s,i)=>{
+  const b=document.createElement('button'); b.className='chip'; b.textContent='✨ '+s.boton;
+  b.onclick=()=>{
+    const same=current===i;
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    secret.classList.remove('open');
+    if(same){ current=null; return; }
+    current=i; b.classList.add('active');
+    setTimeout(()=>{ secret.textContent=s.texto; secret.classList.add('open'); },same?0:250);
+    showReply();
+  };
+  $('chips').appendChild(b);
+});
+let extra=0;
+$('secretBtn').addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); current=null;
+  secret.classList.remove('open');
+  setTimeout(()=>{ secret.textContent=CONFIG.masSecretos[extra]; secret.classList.add('open'); extra++;
+    if(extra>=CONFIG.masSecretos.length) $('secretBtn').classList.add('hide'); },250);
+  showReply();
+});
+let replyShown=false;
+function showReply(){ if(replyShown) return; replyShown=true; setTimeout(()=>{ $('replySec').classList.remove('hide'); $('replySec').classList.add('show'); },3500); }
+// Si no tocan nada, la respuesta aparece sola un rato después
+setTimeout(()=>{},0);
+$('momentsSec').addEventListener('animationend',()=>setTimeout(showReply,12000),{once:true});
+
+// Cambiar foto de prueba tocando la polaroid (solo vista previa; para dejarla fija usa CONFIG.foto)
+$('polaroid').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  $('photo').style.backgroundImage=`url("${URL.createObjectURL(f)}")`; $('photo').textContent='';
+});
+
+// 4) Respuesta
+let choice='';
+CONFIG.opciones.forEach(o=>{
+  const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+  b.onclick=()=>{ document.querySelectorAll('.opt').forEach(x=>x.classList.remove('on')); b.classList.add('on'); choice=o; };
+  $('opts').appendChild(b);
+});
+$('send').addEventListener('click',()=>{
+  const text=$('msg').value.trim();
+  if(!text && !choice){ toast('Escribe algo o elige una opción 💜'); return; }
+  const full=[choice,text].filter(Boolean).join('\n\n');
+  $('thanks').classList.add('on');
+  for(let i=0;i<26;i++){
+    const h=document.createElement('span'); h.className='burst'; h.textContent=['💜','✨','🤍','💫'][i%4];
+    h.style.left='50%'; h.style.top='50%';
+    const a=Math.random()*Math.PI*2, d=120+Math.random()*180;
+    h.style.setProperty('--x',Math.cos(a)*d+'px'); h.style.setProperty('--y',Math.sin(a)*d+'px');
+    document.body.appendChild(h); setTimeout(()=>h.remove(),1700);
+  }
+  if(CONFIG.whatsapp) setTimeout(()=>window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(full)}`,'_blank'),1800);
+});
+$('close').addEventListener('click',()=>$('thanks').classList.remove('on'));
+
+// Música
+$('song').addEventListener('click',()=>{
+  const a=$('audio');
+  if(!CONFIG.cancion){ toast('Agrega tu canción en CONFIG.cancion 🎵'); return; }
+  if(!a.src) a.src=CONFIG.cancion;
+  if(a.paused){ a.play().catch(()=>toast('No se pudo reproducir')); $('song').classList.add('on'); }
+  else { a.pause(); $('song').classList.remove('on'); }
+});
+</script>
+</body>
+</html>
